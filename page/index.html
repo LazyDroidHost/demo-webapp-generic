@@ -9,10 +9,16 @@
 </head>
 <body>
   <main>
-    <h1>One button, one phone</h1>
+    <h1 id="headline">One button, one phone</h1>
     <p id="count" aria-live="polite">…</p>
     <button id="press">Press</button>
     <p>Everybody presses the same button. The number is in a database on an Android phone, and changes on all open pages at once.</p>
+    <form id="reset" hidden>
+      <label for="password">Back to zero</label>
+      <input id="password" name="password" type="password" placeholder="Password" autocomplete="current-password" required>
+      <button>Reset</button>
+      <p id="wrong" class="small" role="alert"></p>
+    </form>
     <p class="small">A web app written in Go, <span id="about"></span> hosted by
       <a href="https://github.com/LazyDroidHost/lazy-droid-hosting">LazyDroidHost</a>.</p>
   </main>

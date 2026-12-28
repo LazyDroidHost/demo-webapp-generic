@@ -1,4 +1,10 @@
 {
   "name": "Button",
-  "program": "bin/{abi}/button"
+  "program": "bin/{abi}/button",
+  "health": "/healthz",
+  "settings": [
+    { "name": "HEADLINE", "label": "Headline", "default": "One button, one phone" },
+    { "name": "COLOR", "label": "Color", "type": "choice", "choices": ["violet", "green", "orange"], "default": "violet" },
+    { "name": "PASSWORD", "label": "Password", "help": "With it, you can set the number back to zero on the page.", "secret": true }
+  ]
 }

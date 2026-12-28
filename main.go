@@ -3,6 +3,7 @@ package main
 
 import (
 	"context"
+	"crypto/subtle"
 	"database/sql"
 	"embed"
 	"encoding/json"
@@ -28,6 +29,7 @@ var page embed.FS
 type counter struct {
 	db *sql.DB
 
+	resets    sync.Mutex
 	mu        sync.Mutex
 	listeners map[chan int]bool
 }
@@ -62,6 +64,7 @@ func main() {
 			return
 		}
 		answer(w, map[string]any{
+			"headline": env("HEADLINE", "One button, one phone"), "color": env("COLOR", "violet"), "canReset": os.Getenv("PASSWORD") != "",
 			"count": n, "version": env("LDH_VERSION", "dev"), "started": started.UnixMilli(), "go": runtime.Version(), "processor": runtime.GOARCH,
 		})
 	})
@@ -78,6 +81,7 @@ func main() {
 		c.tell(n)
 		answer(w, map[string]any{"count": n})
 	})
+	mux.HandleFunc("POST /api/reset", c.reset)
 	mux.HandleFunc("GET /api/live", c.live)
 
 	// Only this phone can reach it. LazyDroidHost hands on the visitors.
@@ -96,6 +100,25 @@ func main() {
 	if err := db.Close(); err != nil {
 		log.Fatal(err)
 	}
+}
+
+// reset takes the number back to zero, for whoever knows the password from the settings in LazyDroidHost.
+func (c *counter) reset(w http.ResponseWriter, r *http.Request) {
+	right := []byte(os.Getenv("PASSWORD"))
+	// One after the other, and slowly: nobody gets to try many passwords.
+	c.resets.Lock()
+	defer c.resets.Unlock()
+	time.Sleep(500 * time.Millisecond)
+	if len(right) == 0 || subtle.ConstantTimeCompare(right, []byte(r.PostFormValue("password"))) != 1 {
+		http.Error(w, "Wrong password.", http.StatusForbidden)
+		return
+	}
+	if _, err := c.db.ExecContext(r.Context(), "DELETE FROM presses"); err != nil {
+		fail(w, err)
+		return
+	}
+	c.tell(0)
+	answer(w, map[string]any{"count": 0})
 }
 
 func (c *counter) count() (n int, err error) {

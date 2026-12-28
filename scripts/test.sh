@@ -33,5 +33,14 @@ stop
 start
 curl -fsS -X POST "$url/api/press" | grep -q '"count":2'
 curl -fsS "$url/api/about" | grep -q '"version":"test"'
+curl -fsS "$url/api/about" | grep -q '"canReset":false'
+stop
+
+export HEADLINE="Press it" PASSWORD="secret words"
+start
+curl -fsS "$url/api/about" | grep -q '"headline":"Press it"'
+if curl -fsS -d password=wrong "$url/api/reset" 2>/dev/null; then echo "A wrong password works." >&2; exit 1; fi
+curl -fsS --data-urlencode "password=$PASSWORD" "$url/api/reset" | grep -q '"count":0'
+curl -fsS -X POST "$url/api/press" | grep -q '"count":1'
 stop
 echo "All fine."

@@ -8,9 +8,12 @@ You can use it as a starting point for your own web app.
 ## Try it
 
 1. Install [LazyDroidHost](https://github.com/LazyDroidHost/lazy-droid-hosting/releases) on a phone with Android 9 or newer.
-   It has to be 0.1.0-beta.17 or later.
+   It has to be 0.1.0-beta.18 or later.
 2. Add a website with the repository `LazyDroidHost/demo-webapp-generic`.
 3. Tap **Install Runner 1**, and open the address that the app shows.
+
+Under **Settings** > **Settings of the web app**, you can change the headline and the color, and set a password. With it, you can
+set the number back to zero on the page.
 
 The number stays when the web app is updated, or when the phone restarts.
 
@@ -35,7 +38,7 @@ shows how, and what a program has to do to run on a phone.
 | --- | --- |
 | `main.go` | The program: web server, database, live updates |
 | `page/` | The page in the browser. It becomes a part of the program |
-| `ldh.json` | Tells LazyDroidHost which file to start |
+| `ldh.json` | Tells LazyDroidHost which file to start, what to ask the user, and where the web app says that all is well |
 | `scripts/build.sh` | Builds it for new and old Android phones |
 | `scripts/test.sh` | Starts it on your computer, and checks that it keeps its data |
 
