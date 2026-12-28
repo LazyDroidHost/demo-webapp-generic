@@ -1,0 +1,36 @@
+# Builds, packs and tests the web app like a release does, without signing or publishing it.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+      - run: test -z "$(gofmt -l .)" && go vet ./...
+      - run: scripts/test.sh
+      - run: scripts/build.sh
+      - name: Get ldh
+        run: scripts/get-ldh.sh
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - run: bin/ldh pack build
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ldh-app
+          path: ldh-app.zip
+          if-no-files-found: error

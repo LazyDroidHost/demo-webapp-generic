@@ -1,0 +1,4 @@
+{
+  "name": "Button",
+  "program": "bin/{abi}/button"
+}

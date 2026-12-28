@@ -1,0 +1,51 @@
+# Push a tag to publish a release with the signed web app:
+#   v1.0.0         -> full release, which LazyDroidHost installs
+#   v1.0.0-beta.1  -> pre-release, which it skips
+# The key for the signature is in the repository secret LDH_SIGNING_KEY. See the README.
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+      - run: scripts/test.sh
+      - run: scripts/build.sh
+      - name: Get ldh
+        run: scripts/get-ldh.sh
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - run: bin/ldh pack build
+      - name: Sign it
+        env:
+          LDH_SIGNING_KEY: ${{ secrets.LDH_SIGNING_KEY }}
+        run: |
+          if [ -z "$LDH_SIGNING_KEY" ]; then
+            echo "::error::The secret LDH_SIGNING_KEY is not set. See the README."
+            exit 1
+          fi
+          bin/ldh sign ldh-app.zip "$GITHUB_REPOSITORY" "$GITHUB_REF_NAME"
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          flags=(--verify-tag --generate-notes --title "$GITHUB_REF_NAME")
+          case "$GITHUB_REF_NAME" in
+            *-*) flags+=(--prerelease) ;;
+          esac
+          # gh uploads the files to a draft and publishes it last, so nobody sees a release without them.
+          gh release create "$GITHUB_REF_NAME" ldh-app.zip ldh-app.zip.sig "${flags[@]}"

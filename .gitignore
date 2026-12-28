@@ -1,0 +1,4 @@
+/bin/
+/build/
+/ldh-app.zip*
+.DS_Store
