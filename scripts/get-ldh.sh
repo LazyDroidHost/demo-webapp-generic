@@ -3,7 +3,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-version=v0.1.0-beta.17
+version=v0.1.0-beta.18
 file=ldh-linux-amd64
 mkdir -p bin
 gh release download "$version" --repo LazyDroidHost/lazy-droid-hosting --pattern "$file" --pattern SHA256SUMS.txt --dir bin --clobber
