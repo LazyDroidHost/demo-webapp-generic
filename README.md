@@ -1,13 +1,13 @@
 # LazyDroidHost web app demo
 
 One button for everybody, and a number that counts the presses. It is a small **Go program with a SQLite database** that runs
-on an Android phone, and the demo for web apps in [LazyDroidHost](https://github.com/LazyDroidHost/lazy-droid-hosting).
+on an Android phone, and the demo for web apps in [LazyDroidHost](https://github.com/LazyDroidHost/lazy-droid-host).
 
 You can use it as a starting point for your own web app.
 
 ## Try it
 
-1. Install [LazyDroidHost](https://github.com/LazyDroidHost/lazy-droid-hosting/releases) on a phone with Android 9 or newer.
+1. Install [LazyDroidHost](https://github.com/LazyDroidHost/lazy-droid-host/releases) on a phone with Android 9 or newer.
    It has to be 0.1.0-beta.18 or later.
 2. Add a website with the repository `LazyDroidHost/demo-webapp-generic`.
 3. Tap **Install Runner 1**, and open the address that the app shows.
@@ -22,14 +22,14 @@ The number stays when the web app is updated, or when the phone restarts.
 ## Make your own
 
 1. Copy this repository. In `ldh.json`, `scripts/build.sh` and `.gitignore`, change the names.
-2. Get [`ldh`](https://github.com/LazyDroidHost/ldh#install), and create a
+2. Get [`ldh`](https://github.com/LazyDroidHost/ldh-cli#install), and create a
    key with `ldh new-key`. Keep a copy in a safe place.
 3. Put the text of the key file into the repository secret `LDH_SIGNING_KEY`:
    `gh secret set LDH_SIGNING_KEY < the-key-file`
 4. Push a tag such as `v1.0.0`. The [release workflow](.github/workflows/release.yml) builds, packs, signs and publishes it.
 
 With the key in a secret, whoever gets into your GitHub account can publish in your name. If your web app has data that
-matters, sign on your computer instead. The [guide](https://github.com/LazyDroidHost/lazy-droid-hosting/blob/main/docs/WEB-APPS.md)
+matters, sign on your computer instead. The [guide](https://github.com/LazyDroidHost/lazy-droid-host/blob/main/docs/WEB-APPS.md)
 shows how, and what a program has to do to run on a phone.
 
 ## What is where
