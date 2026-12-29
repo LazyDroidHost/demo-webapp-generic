@@ -22,7 +22,7 @@ The number stays when the web app is updated, or when the phone restarts.
 ## Make your own
 
 1. Copy this repository. In `ldh.json`, `scripts/build.sh` and `.gitignore`, change the names.
-2. Get [`ldh`](https://github.com/LazyDroidHost/lazy-droid-hosting/blob/main/docs/ADMIN.md#the-command-line), and create a
+2. Get [`ldh`](https://github.com/LazyDroidHost/ldh#install), and create a
    key with `ldh new-key`. Keep a copy in a safe place.
 3. Put the text of the key file into the repository secret `LDH_SIGNING_KEY`:
    `gh secret set LDH_SIGNING_KEY < the-key-file`
