@@ -3,12 +3,12 @@
 One button for everybody, and a number that counts the presses. It is a small **Go program with a SQLite database** that runs
 on an Android phone, and the demo for web apps in [LazyDroidHost](https://github.com/LazyDroidHost/lazy-droid-host).
 
-You can use it as a starting point for your own web app.
+You can use it as a starting point for your own web app. You have one already?
+[Bring your own](https://github.com/LazyDroidHost/lazy-droid-host/blob/main/docs/BRING-YOUR-OWN.md) says if it fits and what to change.
 
 ## Try it
 
-1. Install [LazyDroidHost](https://github.com/LazyDroidHost/lazy-droid-host/releases) on a phone with Android 9 or newer.
-   It has to be 0.1.0-beta.18 or later.
+1. Install [LazyDroidHost](https://github.com/LazyDroidHost/lazy-droid-host/releases/latest) on a phone with Android 9 or newer.
 2. Add a website with the repository `LazyDroidHost/demo-webapp-generic`.
 3. Tap **Install Runner 1**, and open the address that the app shows.
 
