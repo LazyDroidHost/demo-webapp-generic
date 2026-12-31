@@ -3,10 +3,12 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-version=v1.0.0
+# ldh gets the signing key, so take exactly this file. For a newer version, change both lines together.
+version=v1.2.0
+checksum=8af9a4fc675ed4f218f813682f85594cc2781abec1b53abea9c0cfe18c8afded
 file=ldh-linux-amd64
 mkdir -p bin
-gh release download "$version" --repo LazyDroidHost/ldh-cli --pattern "$file" --pattern SHA256SUMS.txt --dir bin --clobber
-(cd bin && grep " $file\$" SHA256SUMS.txt | sha256sum --check)
+gh release download "$version" --repo LazyDroidHost/ldh-cli --pattern "$file" --dir bin --clobber
+echo "$checksum  bin/$file" | sha256sum --check
 mv "bin/$file" bin/ldh
 chmod +x bin/ldh
